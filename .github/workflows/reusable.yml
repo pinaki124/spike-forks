@@ -1,0 +1,8 @@
+# Reusable workflow for spike check 6.
+name: spike-reusable
+on: workflow_call
+jobs:
+  inner:
+    runs-on: spike-forks-no-runner
+    steps:
+      - run: echo never runs
