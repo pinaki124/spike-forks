@@ -1,0 +1,14 @@
+# Spike check 6 (CBP-80562): what workflow_run and the jobs API report per event. Jobs stay queued: no runner has this label.
+name: spike-events
+on:
+  push:
+    branches: [main]
+  pull_request:
+  pull_request_target:
+jobs:
+  direct:
+    runs-on: spike-forks-no-runner
+    steps:
+      - run: echo never runs
+  via-reusable:
+    uses: ./.github/workflows/reusable.yml
